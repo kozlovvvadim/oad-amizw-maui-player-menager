@@ -1,4 +1,4 @@
-﻿using MauiApp3.Data;
+using MauiApp3.Data;
 using MauiApp3.Model;
 using System;
 using System.Collections.Generic;
@@ -17,7 +17,9 @@ namespace MauiApp3.Commands
         {
             Player player = new Player
             {
-                Id = _playerRepository.Players.Count + 1,
+                Id = _playerRepository.Players.Count == 0
+                    ? 1
+                    : _playerRepository.Players.Max(existingPlayer => existingPlayer.Id) + 1,
                 Name = command.Name,
                 Level = command.Level,
             };
